@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="index.html">Home</a>
+    <a href="register.html">Register</a>
+    <a href="login.html">Login</a>
+    <a href="cart.html">Cart</a>
+</div>
+
+<h1>Shopping Cart</h1>
+
+<div id="cartItems"></div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let output = "";
+let total = 0;
+
+cart.forEach(item => {
+
+    let price = parseInt(item.price.replace(/[₹,]/g, ""));
+
+    total += price;
+
+    output += `
+        <div class="card">
+            <h3>${item.name}</h3>
+            <p>${item.price}</p>
+        </div>
+    `;
+});
+
+output += `
+    <h2>Total Price: ₹${total}</h2>
+
+    <br>
+
+    <a href="checkout.html">
+        <button>Proceed To Checkout</button>
+    </a>
+`;
+
+document.getElementById("cartItems").innerHTML = output;
+</script>
+
+</body>
+</html>

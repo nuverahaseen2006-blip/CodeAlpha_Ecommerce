@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CodeAlpha Ecommerce Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="index.html">Home</a>
+    <a href="register.html">Register</a>
+    <a href="login.html">Login</a>
+    <a href="cart.html">Cart</a>
+</div>
+
+    <h1>CodeAlpha Ecommerce Store</h1>
+
+   <div class="products">
+
+    <div class="card">
+        <img src="images/smartwatch.jpg" alt="Smart Watch">
+        <h3>Smart Watch</h3>
+        <p>₹3,000</p>
+        <button onclick="addToCart('Smart Watch','₹3,000')">Add To Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="images/keyboard.jpg" alt="Keyboard">
+        <h3>Keyboard</h3>
+        <p>₹1,500</p>
+        <button onclick="addToCart('Keyboard','₹1,500')">Add To Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="images/mouse.jpg" alt="Mouse">
+        <h3>Mouse</h3>
+        <p>₹800</p>
+        <button onclick="addToCart('Mouse','₹800')">Add To Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="images/monitor.jpg" alt="Monitor">
+        <h3>Monitor</h3>
+        <p>₹12,000</p>
+        <button onclick="addToCart('Monitor','₹12,000')">Add To Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="images/printer.jpg" alt="Printer">
+        <h3>Printer</h3>
+        <p>₹8,000</p>
+        <button onclick="addToCart('Printer','₹8,000')">Add To Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="images/gamingchair.jpg" alt="Gaming Chair">
+        <h3>Gaming Chair</h3>
+        <p>₹10,000</p>
+        <button onclick="addToCart('Gaming Chair','₹10,000')">Add To Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="images/powerbank.jpg" alt="Power Bank">
+        <h3>Power Bank</h3>
+        <p>₹1,200</p>
+        <button onclick="addToCart('Power Bank','₹1,200')">Add To Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="images/speaker.jpg" alt="Bluetooth Speaker">
+        <h3>Bluetooth Speaker</h3>
+        <p>₹2,500</p>
+        <button onclick="addToCart('Bluetooth Speaker','₹2,500')">Add To Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="images/tablet.jpg" alt="Tablet">
+        <h3>Tablet</h3>
+        <p>₹15,000</p>
+        <button onclick="addToCart('Tablet','₹15,000')">Add To Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="images/camera.jpg" alt="Camera">
+        <h3>Camera</h3>
+        <p>₹25,000</p>
+        <button onclick="addToCart('Camera','₹25,000')">Add To Cart</button>
+    </div>
+
+    <div class="card">
+    <a href="product.html">
+        <img src="images/laptop.jpg" alt="Laptop">
+    </a>
+
+    <h3>
+        <a href="product.html">Laptop</a>
+    </h3>
+
+    <p>₹50,000</p>
+
+    <button onclick="addToCart('Laptop','₹50,000')">
+        Add To Cart
+    </button>
+</div>
+
+    <div class="card">
+        <img src="images/mobile.jpg" alt="Mobile">
+        <h3>Mobile</h3>
+        <p>₹20,000</p>
+        <button onclick="addToCart('Mobile','₹20,000')">Add To Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="images/headphone.jpg" alt="Headphones">
+        <h3>Headphones</h3>
+        <p>₹2,000</p>
+        <button onclick="addToCart('Headphones','₹2,000')">Add To Cart</button>
+    </div>
+
+</div> 
+<script>
+function addToCart(name, price) {
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        name: name,
+        price: price
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " Added To Cart!");
+}
+</script>
+</body>
+</html>
